@@ -1416,11 +1416,11 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "Desktop diagnostic logs use stable English messages so support can search for them across languages. The KDE app uses the me.hallb.kabacus Qt logging category. To enable debug messages, set QT_LOGGING_RULES to me.hallb.kabacus.debug=true before starting it."
+      "text": "Desktop diagnostic logs use stable English messages so support can search for them across languages. The KDE app uses the me.hallb.kabacus Qt logging category. To enable debug messages, set QT_LOGGING_RULES to me.hallb.kabacus.debug=true before starting it. Look for desktop ready to confirm that the window loaded."
     },
     {
       "type": "p",
-      "text": "For the Tauri desktop app, look for kabacus-desktop.log under ~/Library/Logs/me.hallb.kabacus.web on macOS, %LOCALAPPDATA%/me.hallb.kabacus.web/logs on Windows, or $XDG_DATA_HOME/me.hallb.kabacus.web/logs on Linux ($XDG_DATA_HOME defaults to ~/.local/share). Set RUST_LOG=debug before starting the app to include debug messages."
+      "text": "For the Tauri desktop app, look for kabacus-desktop.log under ~/Library/Logs/me.hallb.kabacus.web on macOS, %LOCALAPPDATA%/me.hallb.kabacus.web/logs on Windows, or $XDG_DATA_HOME/me.hallb.kabacus.web/logs on Linux ($XDG_DATA_HOME defaults to ~/.local/share). Set RUST_LOG=debug before starting the app to include debug messages. Startup failures report the failed step and omit file paths."
     },
     {
       "type": "p",
@@ -1567,7 +1567,7 @@ export const articles: readonly Article[] = [
       "type": "ul",
       "items": [
         "Keep the data volume writable and the rest of the container read-only where practical. An isolated unix-socket deployment can use --network none; a remote HTTPS deployment needs its listener reachable.",
-        "Collect logs from stderr or from the systemd journal when its socket is mounted. The default RUST_LOG level is info. Request events record the route template, HTTP method, status and duration. They omit personal information, credentials and book data at every level.",
+        "Collect logs from stderr or from the systemd journal when its socket is mounted. The default RUST_LOG level is info. Request events record the route template, HTTP method, status and duration. Rejected credentials and insufficient permissions are warnings. They omit personal information, credentials and book data at every level.",
         "Back up consistently using the database’s backup tooling and verify restoration in isolation. A running SQLite database can have a WAL; a plain file copy is not sufficient.",
         "After restoration or migration, make clients refresh and preview again against the restored revision.",
         "Use the container README for the exact supported configuration keys, volumes, migration and launch commands in the installed version."
