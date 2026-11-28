@@ -1416,6 +1416,14 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
+      "text": "Desktop diagnostic logs use stable English messages so support can search for them across languages. The KDE app uses the me.hallb.kabacus Qt logging category. To enable debug messages, set QT_LOGGING_RULES to me.hallb.kabacus.debug=true before starting it."
+    },
+    {
+      "type": "p",
+      "text": "For the Tauri desktop app, look for kabacus-desktop.log under ~/Library/Logs/me.hallb.kabacus.web on macOS, %LOCALAPPDATA%/me.hallb.kabacus.web/logs on Windows, or $XDG_DATA_HOME/me.hallb.kabacus.web/logs on Linux ($XDG_DATA_HOME defaults to ~/.local/share). Set RUST_LOG=debug before starting the app to include debug messages."
+    },
+    {
+      "type": "p",
       "text": "Record the application version (Settings → About shows the app’s own version, not the server’s), interface, operation, error sentence and relevant revision. Expand Details for technical context. Reproduce with synthetic books where possible and remove financial data, credentials and personal information before sharing logs or sample files."
     },
     {
@@ -1559,7 +1567,7 @@ export const articles: readonly Article[] = [
       "type": "ul",
       "items": [
         "Keep the data volume writable and the rest of the container read-only where practical. An isolated unix-socket deployment can use --network none; a remote HTTPS deployment needs its listener reachable.",
-        "Collect request logs from stderr, or the systemd journal when its socket is mounted. Keep credentials and book contents out of public logs.",
+        "Collect logs from stderr or from the systemd journal when its socket is mounted. The default RUST_LOG level is info. Request events record the route template, HTTP method, status and duration. They omit personal information, credentials and book data at every level.",
         "Back up consistently using the database’s backup tooling and verify restoration in isolation. A running SQLite database can have a WAL; a plain file copy is not sufficient.",
         "After restoration or migration, make clients refresh and preview again against the restored revision.",
         "Use the container README for the exact supported configuration keys, volumes, migration and launch commands in the installed version."
