@@ -2354,7 +2354,7 @@ export const articles: readonly Article[] = [
       h2("Build Tauri installers"),
       p("From apps/kabacus-ui, generate the native icons from the tenant PNG and provide a Tauri configuration override for the installed app’s identity."),
       code("npx tauri icon /absolute/path/cedar-logo.png"),
-      code(JSON.stringify({ productName: "Cedar Books", identifier: "org.cedar.books", bundle: { fileAssociations: [] } }, null, 2)),
+      code(JSON.stringify({ productName: "Cedar Books", identifier: "org.cedar.books", mainBinaryName: "cedar-books", bundle: { fileAssociations: [] } }, null, 2)),
       p("Save the override as cedar-tauri.json and build the platform’s regular installer or mobile package with it."),
       code("KABACUS_DEPLOYMENT_FILE=/absolute/path/cedar.json \\\n  npm run tauri build -- --config /absolute/path/cedar-tauri.json"),
       p("Use a unique identifier for each brand and set it at mobile project initialization too. For desktop managed installs, a generic KDE or Tauri executable can also be launched with KABACUS_DEPLOYMENT_FILE set at runtime. An embedded profile takes precedence."),
