@@ -1864,14 +1864,14 @@ export const articles: readonly Article[] = [
     title: "Reserves",
     summary: "Setting money aside for later, releasing it and moving it between reserves.",
     blocks: [
-      p("A reserve sets money aside inside the bank account that holds it and carries forward for ever. (The books, the server and MCP call them funds.)"),
+      p("A reserve sets money aside inside the bank account that holds it. Give a bill reserve a name and choose the account that holds the cash. A target amount and a due date are both optional."),
       ul(
-        "Set aside into a new reserve and it is created in the same revision.",
-        "Release money back to free money, or move it between reserves of the same bank account. Money never moves across banks.",
-        "Only what is there can be set aside: the source’s lowest balance from that day on must cover the amount.",
-        "If you ask for too much the preview names the shortfall under Amount and nothing can be saved.",
-        "Set money aside shows the current balance under From and under To as you pick them, so you can see what is there before you preview.",
-        "The Reserves page lists each reserve with the name of the bank account that holds it.",
+        "Turn on Repeat monthly to set up a recurring reserve. Each month has its own funded balance and payment. Manage reserves lets you edit the defaults for future bills or stop the schedule.",
+        "Choose Set aside on a bill to fund it, then Record payment when it is paid. You can enter a payment or link one already recorded in the register.",
+        "The payment appears in the chosen expense category. For example, if you reserved $50 for an electric bill and paid $47, Utilities shows $47 and the reserve still holds $3.",
+        "Choose Free Reserve to return what the reserve still holds to free money. Review the change to Cash on Hand before saving.",
+        "Existing funds keep their balances and history. Use Edit reserve beside a fund to give it a target, a due date or a default expense category.",
+        "In MCP, list_reserves shows schedules and bills, manage_reserve creates and edits them, and free_reserve releases the balance.",
       ),
 {
       "type": "image",
