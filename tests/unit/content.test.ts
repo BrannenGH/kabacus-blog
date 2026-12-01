@@ -21,6 +21,9 @@ describe("wiki content", () => {
     expect(reserves).not.toContain("Record payment");
     expect(reserves).toContain("Set aside");
     expect(reserves).toContain("the reserve still holds $3");
+    expect(reserves).toContain("a reserve is never overdue");
+    expect(reserves).toContain("moves to History");
+    expect(reserves).toContain("Search finds reserves");
     expect(JSON.stringify(blocks.slice(recurring))).toContain("Active toggle");
     expect(JSON.stringify(blocks.slice(recurring))).toContain("Dates skipped while paused");
   });

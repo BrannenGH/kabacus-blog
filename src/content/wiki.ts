@@ -1865,6 +1865,7 @@ export const articles: readonly Article[] = [
     summary: "Setting money aside for later, releasing it and moving it between reserves.",
     blocks: [
       p("Open Reserves to see individual funds. Each reserve has its own funding account and balance. A due date, target amount and default expense category are optional. A new reserve starts at zero, and the target shows how much you plan to set aside."),
+      p("Reserves are listed by due date, soonest first, with undated reserves last. A due date is a plan, not a deadline: a reserve is never overdue. An empty reserve that has been paid or whose due date has passed moves to History, a collapsed section after the list. A reserve that still holds money stays in the list. Search finds reserves by name, account or category, including those in History."),
       ul(
         "Choose Set aside to fund a reserve. Edit reserve changes its name, category, target or due date.",
         "Spending set-aside money is a transaction on Transactions, using that reserve. If you set aside $50 and spend $47 from it, the reserve still holds $3.",
