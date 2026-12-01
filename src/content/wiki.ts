@@ -1864,10 +1864,10 @@ export const articles: readonly Article[] = [
     title: "Reserves",
     summary: "Setting money aside for later, releasing it and moving it between reserves.",
     blocks: [
-      p("Open Reserves to see individual funds. Each reserve has its own funding account, balance and payment history. A due date, target amount and default expense category are optional. A new reserve starts at zero, and the target shows how much you plan to set aside."),
+      p("Open Reserves to see individual funds. Each reserve has its own funding account and balance. A due date, target amount and default expense category are optional. A new reserve starts at zero, and the target shows how much you plan to set aside."),
       ul(
-        "Choose Set aside to fund a reserve. Choose Record payment to enter a payment or link one from the register.",
-        "Payment uses the reserve first and takes any shortfall from free money in its funding account. If you set aside $50 and pay $47, the reserve still holds $3.",
+        "Choose Set aside to fund a reserve. Edit reserve changes its name, category, target or due date.",
+        "Spending set-aside money is a transaction on Transactions, using that reserve. If you set aside $50 and spend $47 from it, the reserve still holds $3.",
         "Choose Free Reserve to return the remaining balance to free money. Review the change to Cash on Hand before saving.",
         "Existing funds keep their balances and history. Use Edit reserve to change a reserve’s details or add a due date to an existing fund.",
         "In MCP, list_reserves returns individual reserve IDs. Use those IDs with manage_reserve and free_reserve.",

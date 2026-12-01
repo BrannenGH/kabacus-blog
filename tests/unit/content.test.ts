@@ -17,7 +17,10 @@ describe("wiki content", () => {
     const blocks = findArticle("reserves")?.blocks ?? [];
     const recurring = blocks.findIndex((block) => block.type === "h2" && block.text === "Recurring");
     expect(recurring).toBeGreaterThan(0);
-    expect(JSON.stringify(blocks.slice(0, recurring))).toContain("the reserve still holds $3");
+    const reserves = JSON.stringify(blocks.slice(0, recurring));
+    expect(reserves).not.toContain("Record payment");
+    expect(reserves).toContain("Set aside");
+    expect(reserves).toContain("the reserve still holds $3");
     expect(JSON.stringify(blocks.slice(recurring))).toContain("Active toggle");
     expect(JSON.stringify(blocks.slice(recurring))).toContain("Dates skipped while paused");
   });
