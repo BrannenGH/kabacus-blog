@@ -1601,7 +1601,8 @@ export const articles: readonly Article[] = [
       h2("Coming from hledger?"),
       p("Journal import has been retired. Start new books, record each account’s opening balance with Postings against equity:opening, and reconcile against your statements. kabacus-cli export can still write your books as an hledger journal. See Export to hledger."),
       h2("Where things are"),
-      p("The sidebar lists the destinations in a fixed order: Overview, Transactions, Reserves, Credit, Loans, People, Reports and Activity. Settings is at the foot. The foot of the sidebar also says where your books live and that every change is saved. Overview opens with Available to spend: your Cash on Hand."),
+      p("The sidebar lists Overview, Transactions, Reserves, Credit, Loans, People, Reports, Activity and Recurring. Settings is at the foot, alongside the location of your books and their save status. Overview opens with Available to spend, your Cash on Hand."),
+      p("In the KDE app, the toolbar spans the window above the sidebar. Open the File menu from the books’ name on the left. The current page or form is named beside it, and its actions are on the right. On a narrow desktop window some actions move into More Actions."),
       p("On Plasma 6.2 or later, enter panel edit mode, choose Add Widgets, and add Kabacus to a horizontal panel. The panel shows Available to spend while a book is open in the KDE app. Click the amount to see up to five recent transactions with their dates and amounts. If you have several books open, the widget follows the last book window you used. Its figures clear when you close the book or sign out."),
 {
       "type": "h2",
@@ -1865,6 +1866,7 @@ export const articles: readonly Article[] = [
     summary: "Setting money aside for later, releasing it and moving it between reserves.",
     blocks: [
       p("Open Reserves to see individual funds. Each reserve has its own funding account and balance. A due date, target amount and default expense category are optional. A new reserve starts at zero, and the target shows how much you plan to set aside."),
+      p("In the KDE app, choose an account to see its reserves on a wide desktop window or on a phone. Search within that account. A new reserve starts with the chosen funding account."),
       p("Reserves are listed by due date, soonest first, with undated reserves last. A due date is a plan, not a deadline: a reserve is never overdue. An empty reserve that has been paid or whose due date has passed moves to History, a collapsed section after the list. A reserve that still holds money stays in the list. Search finds reserves by name, account or category, including those in History."),
       ul(
         "Choose Set aside to fund a reserve. Edit reserve changes its name, category, target or due date.",
@@ -1875,6 +1877,7 @@ export const articles: readonly Article[] = [
       ),
       h2("Recurring"),
       p("Open Recurring to manage schedules that create empty reserves. Each row shows the repeat rule, the next creation date and an Active toggle. The editor previews upcoming due dates."),
+      p("In the KDE app, choose an account to see the schedules that use it on a wide desktop window or on a phone. Search by schedule name. New schedule starts with the chosen funding account."),
       ul(
         "Choose a first due date and a daily, weekly, monthly, yearly or specific-date rule. Weekly rules can use multiple weekdays. Monthly rules can use a numbered day, the last day or an ordinal weekday such as the second Tuesday. Yearly rules use a month and day.",
         "A numbered date uses the last valid day of a shorter month. A February 29 yearly rule uses February 28 in other years. When a month lacks the selected ordinal weekday, the rule skips that month.",
@@ -2245,8 +2248,8 @@ export const articles: readonly Article[] = [
       h2("Navigate on a phone"),
       p("The KDE app and the web app have the same shape on a phone. Tablets keep the desktop layout with the sidebar as an icon rail."),
       ul(
-        "Tabs at the bottom: Overview, Transactions, Reserves, Credit and More. More lists Loans, People, Reports, Activity, Settings and Books.",
-        "The app bar shows the books’ name, which opens the Books sheet to switch books or connect to a server, with search and an overflow menu beside it.",
+        "Tabs at the bottom: Overview, Transactions, Reserves, Credit and More. More lists Recurring, Loans, People, Reports, Activity, Settings and Books.",
+        "Tap the books’ name in the app bar to open the Books sheet, switch books or connect to a server. On KDE, Refresh is in the Overview app bar.",
         "A floating Add button opens the Add sheet with the same eight choices.",
         "Recording is a full-screen form with Amount first and a numeric keypad. Review shows what changes, then Save.",
         "A register shows rows grouped by day. Search is in the app bar; Reconcile, Statement and Void are in the overflow menu.",
