@@ -13,6 +13,15 @@ describe("wiki content", () => {
       .flatMap((block) => block.items)).toHaveLength(25);
   });
 
+  it("documents independent reserves and the schedule Active toggle", () => {
+    const blocks = findArticle("reserves")?.blocks ?? [];
+    const recurring = blocks.findIndex((block) => block.type === "h2" && block.text === "Recurring");
+    expect(recurring).toBeGreaterThan(0);
+    expect(JSON.stringify(blocks.slice(0, recurring))).toContain("the reserve still holds $3");
+    expect(JSON.stringify(blocks.slice(recurring))).toContain("Active toggle");
+    expect(JSON.stringify(blocks.slice(recurring))).toContain("Dates skipped while paused");
+  });
+
   it("has unique slugs and a known group for every article", () => {
     const slugs = articles.map((article) => article.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
