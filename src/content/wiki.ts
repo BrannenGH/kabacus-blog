@@ -1390,7 +1390,7 @@ export const articles: readonly Article[] = [
         ],
         [
           "uncategorized",
-          "Transactions still post to expenses:uncategorized. The warning counts them even when their amounts cancel out. Choose Fix on Transactions to open the Categorize register."
+          "Transactions still post to expenses:uncategorized. The warning counts them even when their amounts cancel out. Choose Fix on Accounts to open the Categorize register."
         ],
         [
           "duplicate-display-name",
@@ -1605,7 +1605,7 @@ export const articles: readonly Article[] = [
       h2("Coming from hledger?"),
       p("Journal import has been retired. Start new books, record each account’s opening balance with Postings against equity:opening, and reconcile against your statements. kabacus-cli export can still write your books as an hledger journal. See Export to hledger."),
       h2("Where things are"),
-      p("The sidebar lists the destinations in a fixed order: Overview, Transactions, Reserves, Credit, Loans, People, Reports and Activity. Settings is at the foot. The foot of the sidebar also says where your books live and that every change is saved. Overview opens with Available to spend: your Cash on Hand."),
+      p("The sidebar lists the destinations in a fixed order: Overview, Accounts, Reserves, Credit, Loans, People, Reports and Activity. Settings is at the foot. The foot of the sidebar also says where your books live and that every change is saved. Overview opens with Available to spend: your Cash on Hand."),
       p("On Plasma 6.2 or later, enter panel edit mode, choose Add Widgets, and add Kabacus to a horizontal panel. The panel shows Available to spend while a book is open in the KDE app. Click the amount to see up to five recent transactions with their dates and amounts. If you have several books open, the widget follows the last book window you used. Its figures clear when you close the book or sign out."),
 {
       "type": "h2",
@@ -1616,7 +1616,7 @@ export const articles: readonly Article[] = [
       "items": [
             "Use account paths that match the account-kind rules, such as assets:bank:checking. Check Overview for unclassified accounts.",
             "Record opening balances and compare them with the real accounts. Do not enter an existing balance again as new income.",
-            "Inspect the first saved transaction in Transactions and its revision in Activity.",
+            "Inspect the first saved transaction in Accounts and its revision in Activity.",
             "Save a separate copy and verify that it opens before making the file your only record."
       ]
 },
@@ -1645,7 +1645,7 @@ export const articles: readonly Article[] = [
         "Connect to a Server… for books on a server. It has no shortcut and nothing else asks for a server address.",
       ),
       h2("One set of books per window"),
-      p("The main window title shows the selected section, for example Transactions — Kabacus. It keeps that title while you review an import or open an account in that section."),
+      p("The main window title shows the selected section, for example Accounts — Kabacus. It keeps that title while you review an import or open an account in that section."),
       p("Open Recent opens books in the current window; the arrow beside an entry opens them in a new one. Books already open in another window bring that window forward. When you start again, every window from last time reopens where you left it, or you can choose to see Welcome instead in Settings → When Kabacus Starts."),
       h2("Money is exact"),
       p("Amounts are whole numbers with a number of decimal places, never floating point. A write with more decimal places than its commodity takes is refused, never rounded."),
@@ -1700,7 +1700,7 @@ export const articles: readonly Article[] = [
     summary: "The Add chooser, previews, editing in place, voiding and conflicts.",
     blocks: [
       h2("Find transactions"),
-      p("On Transactions, choose the All transactions card above the accounts to browse across your books. If the category warning appears, choose Fix to open only the transactions that still need a category. Open one to edit its category."),
+      p("Open Accounts to see balances for your bank and credit accounts. Bank balances include the money you’ve set aside. Open Reserves to see each reserve balance. Choose All transactions on Accounts to browse across your books. If the category warning appears, choose Fix to open only the transactions that still need a category. Open one to edit its category."),
       h2("Add"),
       p("Add is one chooser, named after what happened: spent, received, transfer, set aside, pay a card, split with someone, settle up with someone, or postings for full control. Keys 1–8 choose. A payee you have used before pre-fills the form from its last transaction, and account pickers offer likely accounts first."),
       ul(
@@ -1874,7 +1874,7 @@ export const articles: readonly Article[] = [
       p("Reserves are listed by due date, soonest first, with undated reserves last. A due date is a plan, not a deadline: a reserve is never overdue. An empty reserve that has been paid or whose due date has passed moves to History, a collapsed section after the list. A reserve that still holds money stays in the list. Search finds reserves by name, account or category, including those in History."),
       ul(
         "Choose Set aside to fund a reserve. Edit reserve changes its name, category, target or due date.",
-        "Spending set-aside money is a transaction on Transactions, using that reserve. If you set aside $50 and spend $47 from it, the reserve still holds $3.",
+        "To spend set-aside money, use Add and select the reserve when recording the transaction. If you set aside $50 and spend $47 from it, the reserve still holds $3.",
         "Choose Free Reserve to return the remaining balance to free money. Review the change to Cash on Hand before saving.",
         "Existing funds keep their balances and history. Use Edit reserve to change a reserve’s details or add a due date to an existing fund.",
         "In MCP, list_reserves returns individual reserve IDs. Use those IDs with manage_reserve and free_reserve.",
@@ -2257,7 +2257,7 @@ export const articles: readonly Article[] = [
       h2("Navigate on a phone"),
       p("The KDE app and the web app have the same shape on a phone. Tablets keep the desktop layout with the sidebar as an icon rail."),
       ul(
-        "Tabs at the bottom: Overview, Transactions, Reserves, Credit and More. More lists Loans, People, Reports, Activity, Settings and Books.",
+        "Tabs at the bottom: Overview, Accounts, Reserves, Credit and More. More lists Loans, People, Reports, Activity, Settings and Books.",
         "The app bar shows the books’ name, which opens the Books sheet to switch books or connect to a server, with search and an overflow menu beside it.",
         "A floating Add button opens the Add sheet with the same eight choices.",
         "Recording is a full-screen form with Amount first and a numeric keypad. Review shows what changes, then Save.",
