@@ -780,6 +780,10 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
+      "text": "In the web app, Overview shows transactions waiting to import. Select Review to open the import queue. If SimpleFIN needs a new connection, select Replace connection to open the setup form in Bank connections."
+    },
+    {
+      "type": "p",
       "text": "Review is a full page on phone and a dialog or pane on desktop. Long lists are paged. Errors name the file line or the account. All text is translated in every catalog in the same change."
     },
     {
@@ -1884,6 +1888,9 @@ export const articles: readonly Article[] = [
         "Edits to the rule or defaults affect future reserves. Funds already created retain their dates, balances and payments. Ended schedules stay in Recurring, and you can extend them and activate them again.",
         "In MCP, list_schedules returns schedule IDs and status. Use schedule IDs with manage_schedule to edit, activate or pause schedules.",
       ),
+      h2("Choose an account in the web app"),
+      p("Reserves and Recurring show an account list beside the detail on desktop and tablet. On a phone, tap an account to open its detail and use Back to return to the list."),
+      p("Search in the detail to find reserves or schedules for the selected account. New reserve and New schedule use that account as the initial funding account."),
 {
       "type": "image",
       "src": "/screenshots/set-aside.webp",
