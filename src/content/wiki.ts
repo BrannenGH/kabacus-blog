@@ -1828,7 +1828,7 @@ export const articles: readonly Article[] = [
       ul(
         "Overview shows it first as Available to spend, with its change since a month ago (sign and comparison date). How it’s worked out opens the sum it comes from.",
         "Available by account lists the free money in each bank account. Reserves and Credit follow; a card’s reserve is labelled Set Aside for Credit Card Payments.",
-        "Overview charts Cash on Hand over time, and the Cash flow report bridges one month’s opening Cash on Hand to its closing.",
+        "Overview shows monthly Cash flow and Income statement charts for the current month through today and the previous 11 months. Open Details for exact amounts. The Cash flow chart totals increases and decreases in Cash on Hand, and its net matches the change from opening to closing.",
         "Every preview shows how a change moves it.",
       ),
 {
@@ -1998,7 +1998,7 @@ export const articles: readonly Article[] = [
     blocks: [
       h2("Read your loan balances"),
       p("The Loans page lists each loan or mortgage with what is owed and opens its register."),
-      p("In the income statement, loan principal paid is shown as an equity conversion rather than an expense."),
+      p("The Overview income chart counts loan principal paid as spending and deducts it from net income. Loan proceeds appear in cash flow. In Reports, the Income statement shows principal separately when Count loan principal as money spent is selected."),
       p("Dedicated pages for mortgages and installment loans are not done yet."),
     ],
   },
@@ -2052,7 +2052,7 @@ export const articles: readonly Article[] = [
     title: "Reports",
     summary: "The reports and what they count.",
     blocks: [
-      p("The Reports page in both apps offers three reports for a month: Cash flow, Income statement and Categories. Overview charts Cash on Hand over time and People has each person’s statement. kabacus-cli report and MCP clients reach every report:"),
+      p("The Reports page in both apps offers three reports for a month: Cash flow, Income statement and Categories. Overview shows monthly charts for Cash flow and Income statement, and People has each person’s statement. kabacus-cli report and MCP clients reach every report:"),
       ul(
         "Income statement, with loan principal shown as equity conversion.",
         "Balance sheet (command line and MCP).",
