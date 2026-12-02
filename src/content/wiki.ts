@@ -2009,6 +2009,7 @@ export const articles: readonly Article[] = [
       ul(
         "Use “split with someone” in Add to record a shared expense.",
         "Use “settle up with someone” when money changes hands: choose whether you paid them or they paid you, and the bank account it left or reached. It nets against what is owed, paying down one side before building the other.",
+        "People and their statements show the display name saved on the receivable or payable account. If neither account has a saved name, Kabacus formats the person’s account identifier as a readable name.",
         "Each person has a netted statement that runs from the start of last year.",
         "Export a statement as CSV or PDF; the app and MCP clients produce identical files.",
         "Receivables activity is also a report.",
