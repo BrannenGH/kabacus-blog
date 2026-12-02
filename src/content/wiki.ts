@@ -1638,12 +1638,14 @@ export const articles: readonly Article[] = [
     blocks: [
       p("The books are a SQLite file (.kabacus) that the apps and kabacus-cli open directly. On a server they can also be a SQLite file or PostgreSQL. Both behave identically. Backing the database up is your job, or your host’s."),
       h2("The File menu"),
+      p("Use File to open or switch books in the desktop apps. In a browser, open the books menu in the sidebar. On a phone, use More → Switch Books…."),
       ul(
         "New Window (Ctrl+Shift+N), New Books…, Open Books… (Ctrl+O) and Open Recent.",
         "Save a Copy As… (Ctrl+Shift+S), Close Window (Ctrl+Shift+W) and Quit (Ctrl+Q).",
         "Connect to a Server… for books on a server. It has no shortcut and nothing else asks for a server address.",
       ),
       h2("One set of books per window"),
+      p("The main window title shows the selected section, for example Transactions — Kabacus. It keeps that title while you review an import or open an account in that section."),
       p("Open Recent opens books in the current window; the arrow beside an entry opens them in a new one. Books already open in another window bring that window forward. When you start again, every window from last time reopens where you left it, or you can choose to see Welcome instead in Settings → When Kabacus Starts."),
       h2("Money is exact"),
       p("Amounts are whole numbers with a number of decimal places, never floating point. A write with more decimal places than its commodity takes is refused, never rounded."),
