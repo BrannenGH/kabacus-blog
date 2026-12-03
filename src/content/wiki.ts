@@ -1599,8 +1599,16 @@ export const articles: readonly Article[] = [
       ol(
         "Install the app (see Download) and start it. With no books open it shows Welcome.",
         "Choose New Books…, pick where to save the .kabacus file, then give it a currency and a first account.",
+        "Use Set up accounts to link a bank account through SimpleFIN or import a statement into your first account. You can close setup and return to it from Add.",
         "Press Add (Ctrl+N) and choose what happened: spent, received, transfer, set aside and so on. Spending on a card is Spent with the card as From.",
         "Fill in the amount. The preview shows the balances before and after and whether the books balance. Save when it looks right.",
+      ),
+      h2("Link accounts and bring in transactions"),
+      ol(
+        "Open Add and choose Set up accounts. The wizard also opens after you create new books and the first time you sign in to a server in this app.",
+        "If your books offer SimpleFIN, choose Bank connections. Connect with your setup token, then match each bank or card account to an account in the books. You can also create a bank account or credit card while linking.",
+        "Choose Continue. To bring in an OFX, QFX or CSV file, select the account it belongs to and choose Import statement…. If you linked an account through SimpleFIN, you can choose Sync bank transactions.",
+        "Review the transactions and confirm the import when it looks right. You can close setup at any time and return to it from Add.",
       ),
       h2("Coming from hledger?"),
       p("Journal import has been retired. Start new books, record each account’s opening balance with Postings against equity:opening, and reconcile against your statements. kabacus-cli export can still write your books as an hledger journal. See Export to hledger."),
