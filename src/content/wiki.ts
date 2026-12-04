@@ -1886,6 +1886,7 @@ export const articles: readonly Article[] = [
         "Choose Free Reserve to return the remaining balance to free money. Review the change to Cash on Hand before saving.",
         "Existing funds keep their balances and history. Use Edit reserve to change a reserve’s details or add a due date to an existing fund.",
         "In MCP, list_reserves returns individual reserve IDs. Use those IDs with manage_reserve and free_reserve.",
+        "When using the update action in manage_reserve, include only the plan fields you want to change. Omitted fields keep their current values. Send null for the category, target or due date to clear it.",
         "Use the archive action in manage_reserve to remove a reserve from active lists once it is empty and has no payments or future postings. Its account and postings stay in the register.",
       ),
       h2("Recurring"),
