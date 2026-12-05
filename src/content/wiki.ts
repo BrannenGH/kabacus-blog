@@ -298,7 +298,7 @@ export const articles: readonly Article[] = [
       "type": "ol",
       "items": [
         "Duplicate. An existing transaction already carries this import ID for the target account and, for SimpleFIN, the linked feed. Nothing happens.",
-        "Matched. Kabacus adds up the real postings in the statement currency to the target account and to any fund or card reserve whose physical home is that account. The total must equal the row amount, and the transaction must also have a real posting outside that physical home in the same currency. This excludes internal allocations. The transaction date must be from 5 days before to 1 day after the row date. Each target account can match one row per transaction from each kind of source (SimpleFIN, OFX or CSV), so both sides of a transfer between linked accounts can match the same transaction."
+        "Matched. Kabacus adds up the real postings in the statement currency to the target account and to any fund or card reserve whose physical home is that account. The total must equal the row amount, and the transaction must also have a real posting outside that physical home in the same currency. This excludes internal allocations. Voided entries and their reversing entries are excluded from new matches. Each target account can match one row per transaction from each kind of source (SimpleFIN, OFX or CSV), so both sides of a transfer between linked accounts can match the same transaction."
       ]
     },
     {
@@ -313,7 +313,7 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "The matching window (5 before, 1 after) is fixed in the first release."
+      "text": "For SimpleFIN transfers between bank or credit card accounts, including card payments, the transaction date can be up to 30 calendar days before or after the bank row date. Other matches allow 5 days before through 1 day after. The same windows apply to suggested and manual matches."
     },
     {
       "type": "h2",
