@@ -2270,7 +2270,7 @@ export const articles: readonly Article[] = [
         "The app bar shows the books’ name, which opens the Books sheet to switch books or connect to a server, with search and an overflow menu beside it.",
         "A floating Add button opens the Add sheet with the same eight choices.",
         "Recording is a full-screen form with Amount first and a numeric keypad. Review shows what changes, then Save.",
-        "A register shows rows grouped by day. Search is in the app bar; Reconcile, Statement and Void are in the overflow menu.",
+        "A register shows rows grouped by day. Search in the app bar searches the open register. Tap Search again to close the field and clear the query. Reconcile, Statement and Void are in the overflow menu.",
         "While editing, View as raw postings is in the overflow menu.",
         "Touch targets are at least 48 px.",
       ),
@@ -2292,7 +2292,9 @@ export const articles: readonly Article[] = [
     blocks: [
       ul(
         "Ctrl+1 … Ctrl+8 go to the destinations; Ctrl+N is Add; F5 refreshes.",
-        "In a browser, where a key is reserved, the web app uses N for Add, R for Refresh, / for search and G then 1…8 for the destinations. Every button shows its key.",
+        "Ctrl+F focuses transaction search in the current register or opens All transactions. From the search field, press Down to enter the results. Use the arrow keys to move through rows and Enter to open an editable transaction.",
+        "Escape clears the search. On a phone with a keyboard, press Escape again to close the field.",
+        "In a browser, the web app also uses N for Add, R for Refresh, / for search and G then 1…8 for the destinations.",
         "Keys 1–8 choose in the Add chooser.",
       ),
       h2("Languages"),
