@@ -776,11 +776,11 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "To import, select Sync in Settings → Bank connections or from a linked account’s register. Select Review, check the transactions and any warnings, then select Import. You can adjust each account’s start date and review again. Select Categorize to open the imported transactions that still need a category. After the first import, Kabacus checks for new activity automatically while the app is active. When saved transactions are waiting, a Transactions to import banner at the top of Overview shows their count. Select it to review the saved transactions, then select Import to add or match them in your books. You can reopen the review later or use Sync in Bank connections to fetch a date range manually."
+      "text": "To import, select Sync in Settings → Bank connections or from a linked account’s register. Select Review, check the transactions and any warnings, then select Import. You can adjust each account’s start date and review again. Select Categorize to open the imported transactions that still need a category. After the first import, Kabacus checks for new activity automatically while the app is active. When saved transactions are waiting, a Transactions to import banner at the top of Overview shows their count, and Kabacus sends a notification with the same count. Select the banner to review the saved transactions, then select Import to add or match them in your books. You can reopen the review later or use Sync in Bank connections to fetch a date range manually."
     },
     {
       "type": "p",
-      "text": "In the web app, Overview shows transactions waiting to import. Select Review to open the import queue. If SimpleFIN needs a new connection, select Replace connection to open the setup form in Bank connections."
+      "text": "In the web app, Overview shows transactions waiting to import, and the browser sends a notification with that count when it is allowed to. Select Review to open the import queue. If SimpleFIN needs a new connection, select Replace connection to open the setup form in Bank connections."
     },
     {
       "type": "p",
@@ -1614,7 +1614,7 @@ export const articles: readonly Article[] = [
       p("Journal import has been retired. Start new books, record each account’s opening balance with Postings against equity:opening, and reconcile against your statements. kabacus-cli export can still write your books as an hledger journal. See Export to hledger."),
       h2("Where things are"),
       p("The sidebar lists the destinations in a fixed order: Overview, Accounts, Reserves, Credit, Loans, People, Reports and Activity. Settings is at the foot. The foot of the sidebar also says where your books live and that every change is saved. Overview opens with Available to spend: your Cash on Hand."),
-      p("On Plasma 6.2 or later, enter panel edit mode, choose Add Widgets, and add Kabacus to a horizontal panel. The panel shows Available to spend while a book is open in the KDE app. Click the amount to see up to five recent transactions with their dates and amounts. If you have several books open, the widget follows the last book window you used. Its figures clear when you close the book or sign out."),
+      p("On Plasma 6.2 or later, enter panel edit mode, choose Add Widgets, and add Kabacus to a horizontal panel. The panel shows Available to spend for the book open in the KDE app. Click the amount to see up to five recent transactions with their dates and amounts. If several book windows are open, the widget follows the last one you used. Closing that book or signing out clears the figures. After you quit the app, the panel keeps showing Available to spend and those recent transactions for the book in your settings."),
 {
       "type": "h2",
       "text": "Check before relying on the books"
@@ -1878,7 +1878,7 @@ export const articles: readonly Article[] = [
     title: "Reserves",
     summary: "Setting money aside for later, releasing it and moving it between reserves.",
     blocks: [
-      p("Open Reserves to see individual funds. Each reserve has its own funding account and balance. A due date, target amount and default expense category are optional. A new reserve starts at zero, and the target shows how much you plan to set aside."),
+      p("Open Reserves to see individual funds. Each reserve has its own funding account and balance. A due date, target amount and default expense category are optional. A new reserve starts at zero, and the target shows how much you plan to set aside. Amounts on a reserve put the currency symbol before the digits, such as $3.00 of $40.00 set aside."),
       p("Reserves are listed by due date, soonest first, with undated reserves last. A due date is a plan, not a deadline: a reserve is never overdue. An empty reserve that has been paid or whose due date has passed moves to History, a collapsed section after the list. A reserve that still holds money stays in the list. Search finds reserves by name, account or category, including those in History."),
       ul(
         "Choose Set aside to fund a reserve. Edit reserve changes its name, category, target or due date.",
@@ -1902,8 +1902,8 @@ export const articles: readonly Article[] = [
         "When the MCP response shows scheduler_due, the background scheduler can create another reserve and advance the head before the next write. Ended schedules stay in Recurring. You can extend them and activate them again.",
         "In MCP, list_schedules returns schedule IDs and status. Use schedule IDs with manage_schedule to edit, activate or pause schedules.",
       ),
-      h2("Choose an account in the web app"),
-      p("Reserves and Recurring show an account list beside the detail on desktop and tablet. On a phone, tap an account to open its detail and use Back to return to the list."),
+      h2("Choose something, then read its detail"),
+      p("Accounts, Reserves, Credit, Loans and People use one list-and-detail layout in the KDE app and the web app. On a desktop or tablet the list stays on the left and the detail opens on the right, with the first row already open. On a phone, tap a row to open its detail and use Back to return to the list. Recurring uses the same side-by-side layout."),
       p("Search in the detail to find reserves or schedules for the selected account. New reserve and New schedule use that account as the initial funding account."),
 {
       "type": "image",
@@ -1951,7 +1951,7 @@ export const articles: readonly Article[] = [
         "Paying the card spends the reserve. Paying more than it owes puts the card into credit and its reserve follows below zero. A reserve below zero counts as zero, so the overpayment comes off free money and lowers Cash on Hand; Overview warns until it is fixed.",
         "A card transaction written without its reserve lines is saved but flagged as unreserved until fixed.",
       ),
-      p("The Credit page lists each card with what it owes, its reserve and what is still to reserve. Record purchase is its main action, with Pay card beside it. Add all reserve lines appears only when a card has unreserved lines, and fixes them in one revision."),
+      p("The Credit page lists each card. Select a card to see what it owes, its reserve and what is still to reserve. Record purchase is the main action, with Pay card beside it. Add all reserve lines appears only when that card has unreserved lines, and fixes them in one revision. Credit uses a card icon in the sidebar."),
 {
       "type": "image",
       "src": "/screenshots/credit.webp",
@@ -2006,7 +2006,7 @@ export const articles: readonly Article[] = [
     summary: "Loan accounts, and how principal is reported.",
     blocks: [
       h2("Read your loan balances"),
-      p("The Loans page lists each loan or mortgage with what is owed and opens its register."),
+      p("The Loans page lists each loan or mortgage with what is owed. Select one to open its register beside the list, or over the list on a phone."),
       p("The Overview income chart counts loan principal paid as spending and deducts it from net income. Loan proceeds appear in cash flow. In Reports, the Income statement shows principal separately when Count loan principal as money spent is selected."),
       p("Dedicated pages for mortgages and installment loans are not done yet."),
     ],
@@ -2021,7 +2021,7 @@ export const articles: readonly Article[] = [
       ul(
         "Use “split with someone” in Add to record a shared expense.",
         "Use “settle up with someone” when money changes hands: choose whether you paid them or they paid you, and the bank account it left or reached. It nets against what is owed, paying down one side before building the other.",
-        "Each person has a netted statement that runs from the start of last year.",
+        "Select a person to open their netted statement. It runs from the start of last year, and From, To and Open items only are on that statement.",
         "Export a statement as CSV or PDF; the app and MCP clients produce identical files.",
         "Receivables activity is also a report.",
       ),
@@ -2270,6 +2270,7 @@ export const articles: readonly Article[] = [
         "The app bar shows the books’ name, which opens the Books sheet to switch books or connect to a server, with search and an overflow menu beside it.",
         "A floating Add button opens the Add sheet with the same eight choices.",
         "Recording is a full-screen form with Amount first and a numeric keypad. Review shows what changes, then Save.",
+        "Accounts, Reserves, Credit, Loans and People open as a list. Tap a row for its detail, and Back returns to the list.",
         "A register shows rows grouped by day. Search is in the app bar; Reconcile, Statement and Void are in the overflow menu.",
         "While editing, View as raw postings is in the overflow menu.",
         "Touch targets are at least 48 px.",
