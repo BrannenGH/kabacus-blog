@@ -297,8 +297,8 @@ export const articles: readonly Article[] = [
     {
       "type": "ol",
       "items": [
-        "Duplicate. A transaction with a posting to the target already carries this import-id. Nothing happens.",
-        "Matched. Otherwise, look for an existing transaction that looks like the same event entered another way (by hand, by an agent, or from a different source): it has a real cash effect on the target for exactly the row's amount — a posting to the target itself, or to a fund or card reserve whose physical home is the target — and also posts outside that physical home (so allocations and other moves that stay inside the target's funds and reserves are not candidates); its date is from 5 days before to 1 day after the row's date; it carries no import-id from the same kind of source (simplefin, ofx, csv); it has not already been matched by another row in this import."
+        "Duplicate. An existing transaction already carries this import ID for the target account and, for SimpleFIN, the linked feed. Nothing happens.",
+        "Matched. Kabacus adds up the real postings in the statement currency to the target account and to any fund or card reserve whose physical home is that account. The total must equal the row amount, and the transaction must also have a real posting outside that physical home in the same currency. This excludes internal allocations. The transaction date must be from 5 days before to 1 day after the row date. Each target account can match one row per transaction from each kind of source (SimpleFIN, OFX or CSV), so both sides of a transfer between linked accounts can match the same transaction."
       ]
     },
     {
@@ -321,7 +321,7 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "The guarantee for competing matches is under review. When two source rows can match the same existing transaction, the first committed import can claim it."
+      "text": "When two rows from the same kind of source compete for the same transaction on the same account, the first match claims it for that account."
     },
     {
       "type": "ul",
