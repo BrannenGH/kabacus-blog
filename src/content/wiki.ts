@@ -2292,7 +2292,7 @@ export const articles: readonly Article[] = [
     blocks: [
       ul(
         "Ctrl+1 … Ctrl+8 go to the destinations; Ctrl+N is Add; F5 refreshes.",
-        "Ctrl+F focuses transaction search in the current register or opens All transactions. From the search field, press Down to enter the results. Use the arrow keys to move through rows and Enter to open an editable transaction.",
+        "Ctrl+F focuses transaction search in the current register or opens All transactions. The Search toolbar button also focuses the field in the KDE register. From the search field, press Down to enter the results. Use the arrow keys to move through rows and Enter to open an editable transaction.",
         "Escape clears the search. On a phone with a keyboard, press Escape again to close the field.",
         "In a browser, the web app also uses N for Add, R for Refresh, / for search and G then 1…8 for the destinations.",
         "Keys 1–8 choose in the Add chooser.",
