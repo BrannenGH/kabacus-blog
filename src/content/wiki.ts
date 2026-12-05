@@ -298,7 +298,7 @@ export const articles: readonly Article[] = [
       "type": "ol",
       "items": [
         "Duplicate. A transaction with a posting to the target already carries this import-id. Nothing happens.",
-        "Matched. Otherwise, look for an existing transaction that looks like the same event entered another way (by hand, by an agent, or from a different source): it has a posting to the target for exactly the row's amount; its date is from 5 days before to 1 day after the row's date; it carries no import-id from the same kind of source (simplefin, ofx, csv); it has not already been matched by another row in this import."
+        "Matched. Otherwise, look for an existing transaction that looks like the same event entered another way (by hand, by an agent, or from a different source): it has a real cash effect on the target for exactly the row's amount — a posting to the target itself, or to a fund or card reserve whose physical home is the target — and also posts outside that physical home (so allocations and other moves that stay inside the target's funds and reserves are not candidates); its date is from 5 days before to 1 day after the row's date; it carries no import-id from the same kind of source (simplefin, ofx, csv); it has not already been matched by another row in this import."
       ]
     },
     {
