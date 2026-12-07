@@ -1613,7 +1613,8 @@ export const articles: readonly Article[] = [
       h2("Coming from hledger?"),
       p("Journal import has been retired. Start new books, record each account’s opening balance with Postings against equity:opening, and reconcile against your statements. kabacus-cli export can still write your books as an hledger journal. See Export to hledger."),
       h2("Where things are"),
-      p("The sidebar lists the destinations in a fixed order: Overview, Accounts, Reserves, Credit, Loans, People, Reports and Activity. Settings is at the foot. The foot of the sidebar also says where your books live and that every change is saved. Overview opens with Available to spend: your Cash on Hand."),
+      p("The sidebar starts with a search: type a payee, memo or account and press Enter to find it among every account’s transactions. Below it the sidebar lists the destinations in a fixed order: Overview, Accounts, Reserves, Credit, Loans, People, Reports and Activity. Settings is at the foot. The foot of the sidebar also says where your books live and that every change is saved. Overview opens with Available to spend: your Cash on Hand."),
+      p("Each page has its own header with its title and actions. Where a list and its detail sit side by side, as in Accounts or Reserves, the list and the detail each have a header, divided between them."),
       p("On Plasma 6.2 or later, enter panel edit mode, choose Add Widgets, and add Kabacus to a horizontal panel. The panel shows Available to spend for the book open in the KDE app. Click the amount to see up to five recent transactions with their dates and amounts. If several book windows are open, the widget follows the last one you used. Closing that book or signing out clears the figures. After you quit the app, the panel keeps showing Available to spend and those recent transactions for the book in your settings."),
 {
       "type": "h2",
@@ -1654,6 +1655,7 @@ export const articles: readonly Article[] = [
       ),
       h2("One set of books per window"),
       p("The main window title shows the selected section, for example Accounts — Kabacus. It keeps that title while you review an import or open an account in that section."),
+      p("On the desktop, a form, Settings and the tools (Reconcile, Import statement, bank connections, Set up accounts and a revision’s details) open in a window of their own over the books, which wait until it closes. Anything opened from that window stays in it, such as Review before saving. Closing a form’s window with a change typed in asks before discarding it, as Cancel does. On a phone these open full screen instead."),
       p("Open Recent opens books in the current window; the arrow beside an entry opens them in a new one. Books already open in another window bring that window forward. When you start again, every window from last time reopens where you left it, or you can choose to see Welcome instead in Settings → When Kabacus Starts."),
       h2("Money is exact"),
       p("Amounts are whole numbers with a number of decimal places, never floating point. A write with more decimal places than its commodity takes is refused, never rounded."),
@@ -2267,7 +2269,7 @@ export const articles: readonly Article[] = [
       p("The KDE app and the web app have the same shape on a phone. Tablets keep the desktop layout with the sidebar as an icon rail."),
       ul(
         "Tabs at the bottom: Overview, Accounts, Reserves, Credit and More. More lists Loans, People, Reports, Activity, Settings and Books.",
-        "The app bar shows the books’ name, which opens the Books sheet to switch books or connect to a server, with search and an overflow menu beside it.",
+        "Each screen’s header shows its title, Back where there is somewhere to go back to, search and an overflow menu. More → Switch Books… opens the Books sheet to switch books or connect to a server.",
         "A floating Add button opens the Add sheet with the same eight choices.",
         "Recording is a full-screen form with Amount first and a numeric keypad. Review shows what changes, then Save.",
         "Accounts, Reserves, Credit, Loans and People open as a list. Tap a row for its detail, and Back returns to the list.",
