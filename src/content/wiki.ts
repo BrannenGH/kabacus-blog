@@ -1385,6 +1385,10 @@ export const articles: readonly Article[] = [
           "The marked card transactions do not explain all of the reserve difference. Look for separate movements in the reserve."
         ],
         [
+          "clearing-not-cleared",
+          "A clearing account holds money for more than 30 days. Kabacus counts the days to the date of the newest transaction. Record the split of the payment from the clearing account."
+        ],
+        [
           "unclassified",
           "No account-kind rule matches the account. Examine the path and the rule table of the host."
         ],
@@ -1676,12 +1680,19 @@ export const articles: readonly Article[] = [
         "assets:bank:checking:card-visa is the reserve of a card.",
         "assets:receivable:<person> is the money that a person owes you. liabilities:payable:<person> is the money that you owe them.",
         "liabilities:credit-card:visa is a card. liabilities:loans:* and liabilities:mortgage:* are loans.",
+        "assets:clearing:<name> is a clearing account. It holds a payment until you record its split.",
         "The other kinds are non-liquid, income and expense.",
       ),
+      h2("Clearing accounts"),
+      p("A clearing account holds money between a payment and its split. For example, the bank pays the mortgage company. Later, the statement divides the payment into interest, principal and escrow. Record the payment from the bank into the clearing account. Then record the split from the clearing account. When you record all of the split, the balance of the clearing account is zero."),
+      p("Money in a clearing account is not Cash on Hand, because it already left the bank. On the balance sheet, a clearing account is an asset. In the income statement, principal that you pay from a clearing account is cash. Cash flow shows clearing accounts as one group. You cannot reconcile a clearing account, because it has no statement."),
+      h2("Hidden accounts"),
+      p("Accounts does not show a clearing account that has a balance of zero. Turn on Show all to see all accounts. Each device keeps this setting. The transaction form, search and the reports always show all accounts."),
+      p("A reserve that is empty and has no due date moves to History, below the list of reserves. A fund without a plan has no due date, so it also moves to History when it is empty."),
       h2("Friendly names"),
       p("Tags on an account give friendly names: ynab-account: for accounts and ynab-envelope: for categories. A tag never sets the kind of an account."),
       h2("Warnings"),
-      p("Kabacus shows a warning on Overview for each of these conditions: an account that no rule matches, a reserve with a balance less than zero, and a card reserve that does not agree with its card. The warning has the one action that corrects the condition. A warning never stops a write."),
+      p("Kabacus shows a warning on Overview for each of these conditions: an account that no rule matches, a reserve with a balance less than zero, a card reserve that does not agree with its card, and a clearing account that holds money for more than 30 days. The warning has the one action that corrects the condition. A warning never stops a write."),
 {
       "type": "h2",
       "text": "Balances, homes and physical accounts"
@@ -1881,7 +1892,7 @@ export const articles: readonly Article[] = [
     summary: "How to set money aside for later, release it and move it between reserves.",
     blocks: [
       p("Open Reserves to see each fund. Each reserve has its own funding account and balance. A due date, a target amount and a default expense category are optional. A new reserve starts at zero. The target shows how much you plan to set aside. Amounts on a reserve show the currency symbol before the digits, for example $3.00 of $40.00 set aside."),
-      p("Kabacus sorts reserves by due date, with the nearest date first. Reserves without a due date are last. A due date is a plan, not a deadline, so a reserve is never overdue. An empty reserve moves to History when you paid it or when its due date is past. History is a collapsed section below the list. A reserve that has money in it stays in the list. Search finds reserves by name, account or category. It also finds reserves in History."),
+      p("Kabacus sorts reserves by due date, with the nearest date first. Reserves without a due date are last. A due date is a plan, not a deadline, so a reserve is never overdue. An empty reserve moves to History when you paid it, when its due date is past or when it has no due date. History is a collapsed section below the list. A reserve that has money in it stays in the list. Search finds reserves by name, account or category. It also finds reserves in History."),
       ul(
         "To put money in a reserve, choose Set aside. To change the name, category, target or due date of a reserve, choose Edit reserve.",
         "To spend money that you set aside, use Add and select the reserve in the transaction. If you set aside $50 and spend $47 from it, the reserve still holds $3.",
