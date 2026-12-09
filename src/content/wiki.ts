@@ -1661,6 +1661,8 @@ export const articles: readonly Article[] = [
       p("The title of the main window shows the selected section, for example Accounts — Kabacus. The title stays the same when you examine an import or open an account in that section."),
       p("On the desktop, these items open in a separate window above the books: a form, Settings, and the tools (Reconcile, Import statement, bank connections, Set up accounts and the details of a revision). The books window waits until that window closes. Items that you open from that window stay in it, for example Review before saving. If you typed a change in a form and then close its window, Kabacus asks before it discards the change. Cancel does the same. On a phone, these items open on the full screen."),
       p("Open Recent opens books in the current window. The arrow next to an entry opens the books in a new window. If the books are already open in a different window, Kabacus brings that window to the front. When you start Kabacus again, each window from the last session opens again at the same place. To see Welcome instead, use Settings → When Kabacus Starts."),
+      p("When you open books again, Kabacus shows them immediately as they were the last time. At the same time, it gets the current books and then shows them. While it gets them, the window shows that it is busy. If Kabacus cannot get the current books, for example when the server is not available, it shows the last copy with a message, and you cannot write. Kabacus does a check of each change against the current books before it saves the change."),
+      p("Kabacus keeps this last copy on your device, in your user account. Each set of books and each person has a different copy. When you sign out, Kabacus deletes the copy. The copy is not a backup."),
       h2("Amounts are exact"),
       p("An amount is a whole number with a number of decimal places. Kabacus never uses floating point. If a write has more decimal places than its commodity allows, Kabacus refuses it. Kabacus never rounds an amount."),
       h2("Descriptions and numbers"),
@@ -2255,7 +2257,7 @@ export const articles: readonly Article[] = [
 },
 {
       "type": "p",
-      "text": "The PWA keeps the files of the app in its cache. It does not keep server API responses or a backup of your books. Local books use the portable engine in the page, and Kabacus writes the full file when you save. If the server stops, shared books do not become an offline copy that you can edit. You can read the data that is loaded. You cannot write until the connection comes back, and Kabacus does not keep writes in a queue."
+      "text": "The PWA keeps the files of the app in its cache. It also keeps the last copy of the books that it showed, so that the next start can show them immediately. This copy is not a backup. Local books use the portable engine in the page, and Kabacus writes the full file when you save. If the server stops, shared books do not become an offline copy that you can edit. You can read the last copy. You cannot write until the connection comes back, and Kabacus does not keep writes in a queue."
 },
 {
       "type": "p",
@@ -2437,7 +2439,7 @@ export const articles: readonly Article[] = [
 },
 {
       "type": "p",
-      "text": "A web session in a browser keeps the sign-in and refresh data in browser storage. The provider sets how long it lasts. The native shell uses native token handling. On Linux, refresh tokens use Secret Service. To sign out of the app and to end the SSO session of a provider are two different actions."
+      "text": "A web session in a browser keeps the sign-in and refresh data in browser storage. The provider sets how long it lasts. When you open the app again, it shows your books immediately and renews the session in the background. If the provider does not renew it, the app asks you to sign in again. The native shell uses native token handling. On Linux, refresh tokens use Secret Service. To sign out of the app and to end the SSO session of a provider are two different actions."
 },
 {
       "type": "links",
