@@ -2439,7 +2439,7 @@ export const articles: readonly Article[] = [
 },
 {
       "type": "p",
-      "text": "A web session in a browser keeps the sign-in and refresh data in browser storage. The provider sets how long it lasts. The native shell uses native token handling. On Linux, refresh tokens use Secret Service. To sign out of the app and to end the SSO session of a provider are two different actions."
+      "text": "A web session in a browser keeps the sign-in and refresh data in browser storage. The provider sets how long it lasts. When you open the app again, it shows your books immediately and renews the session in the background. If the provider does not renew it, the app asks you to sign in again. The native shell uses native token handling. On Linux, refresh tokens use Secret Service. To sign out of the app and to end the SSO session of a provider are two different actions."
 },
 {
       "type": "links",
