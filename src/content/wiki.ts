@@ -1744,6 +1744,7 @@ export const articles: readonly Article[] = [
       h2("Edit in place"),
       p("Click a transaction to edit it. When you save, Kabacus replaces the transaction. The transaction keeps its number, comments, tags and assertions. If you remove a posting that has a balance assertion, you get an error. Kabacus does not remove the posting silently. If you save without a change, Kabacus writes nothing."),
       p("A card purchase opens in the card purchase form, with the fields Card, Category and Paid from. When you save, the reserve lines of the purchase change with it. View as raw postings shows the transaction as plain postings. On a wide screen, it is a button in the header of the form. On a phone, it is an item in the overflow menu."),
+      p("When you choose the reserve that paid, each reserve shows its balance and its due date. Reserves with enough money for the amount come first. Then the reserve with the due date nearest to the date of the transaction comes first. Reserves with no due date come after the reserves with a due date. An empty reserve with no due date or a due date before today shows below, under History. Fix reserve lines uses the same order with the date of today."),
       h2("Void"),
       p("A void adds a reversal with the date of today. The original transaction does not change. Both transactions show in the registers, and their sum is zero. You cannot revert a revision. The history only gets longer."),
       h2("Conflicts"),
