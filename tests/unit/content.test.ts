@@ -32,7 +32,8 @@ describe("wiki content", () => {
     const text = JSON.stringify(findArticle("ai-assistant"));
     expect(text).toContain("Your own settings are more important than the server's");
     expect(text).toContain("What Kabacus sends");
-    expect(text).toContain("Kabacus saves it only when you select Save changes");
+    expect(text).toContain("The assistant has all the tools that Kabacus gives over MCP");
+    expect(text).toContain("MCP does not have them");
     expect(text).toContain("The administrator cannot stop you from using your own service");
     expect(text).toContain("[ai]");
   });
