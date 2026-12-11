@@ -28,6 +28,16 @@ describe("wiki content", () => {
     expect(JSON.stringify(blocks.slice(recurring))).toContain("Dates skipped while paused");
   });
 
+  it("documents the AI assistant, its precedence and what it sends", () => {
+    const text = JSON.stringify(findArticle("ai-assistant"));
+    expect(text).toContain("Your own settings are more important than the server's");
+    expect(text).toContain("What Kabacus sends");
+    expect(text).toContain("The assistant has all the tools that Kabacus gives over MCP");
+    expect(text).toContain("MCP does not have them");
+    expect(text).toContain("The administrator cannot stop you from using your own service");
+    expect(text).toContain("[ai]");
+  });
+
   it("has unique slugs and a known group for every article", () => {
     const slugs = articles.map((article) => article.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
