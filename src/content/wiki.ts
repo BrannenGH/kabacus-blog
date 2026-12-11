@@ -1724,12 +1724,13 @@ export const articles: readonly Article[] = [
     blocks: [
       h2("Find transactions"),
       p("Open Accounts to see the balances of your bank and credit accounts. Bank balances include the money that you set aside. Open Reserves to see the balance of each reserve. To see transactions from all accounts, choose All transactions on Accounts. If the category warning shows, choose Fix. Kabacus then shows only the transactions that do not have a category. Open a transaction to edit its category."),
+      p("In a register, money that comes in is green and money that goes out is red. The register of a category, for example Categorize, shows each amount from the side of your money. Thus, a paycheck is positive and green, and a purchase is negative and red. All transactions shows what came in or went out of your bank and credit accounts."),
       h2("Add"),
       p("Add is one chooser. Each choice has the name of what happened: spent, received, transfer, set aside, pay a card, split with someone, settle up with someone, or postings for full control. Press a key from 1 to 8 to choose. If you used a payee before, the form fills in values from the last transaction with that payee. Account pickers show the most likely accounts first."),
       ul(
         "Card purchase: in Spent, set From to a card. The form changes to a card purchase, and it adds the reserve lines of the card for you. To go back, choose Switch to Spent. Record purchase on Credit opens the same form.",
         "New category: in Spent, type a category that does not exist. The form tells you that the category is new. When you save, Kabacus adds the category in the same revision.",
-        "An account picker opens on the groups of the account tree. It starts at the group of the current account. A breadcrumb lets you go back up. When you type, the picker searches all groups and shows the group of each result.",
+        "An account picker opens on the groups of the account tree. It starts at the group of the current account. When money came in and has no category yet, the From picker starts at the top, where Income is. A breadcrumb lets you go back up. When you type, the picker searches all groups and shows the group of each result.",
       ),
 {
       "type": "image",
@@ -1744,7 +1745,7 @@ export const articles: readonly Article[] = [
       h2("Edit in place"),
       p("Click a transaction to edit it. When you save, Kabacus replaces the transaction. The transaction keeps its number, comments, tags and assertions. If you remove a posting that has a balance assertion, you get an error. Kabacus does not remove the posting silently. If you save without a change, Kabacus writes nothing."),
       p("A card purchase opens in the card purchase form, with the fields Card, Category and Paid from. When you save, the reserve lines of the purchase change with it. View as raw postings shows the transaction as plain postings. On a wide screen, it is a button in the header of the form. On a phone, it is an item in the overflow menu."),
-      p("When you choose the reserve that paid, each reserve shows its balance and its due date. Reserves with enough money for the amount come first. Then the reserve with the due date nearest to the date of the transaction comes first. Reserves with no due date come after the reserves with a due date. An empty reserve with no due date or a due date before today shows below, under History. Fix reserve lines uses the same order with the date of today."),
+      p("When you choose the reserve that paid, each reserve shows its balance and its due date. Reserves with enough money for the amount come first. Then the reserve with the due date nearest to the date of the transaction comes first. Reserves with no due date come after the reserves with a due date. An empty reserve with no due date or a due date before today shows below, under History. Fix reserve lines uses the same order with the date of today. The From and To fields of an edit show the reserves in the same way."),
       h2("Void"),
       p("A void adds a reversal with the date of today. The original transaction does not change. Both transactions show in the registers, and their sum is zero. You cannot revert a revision. The history only gets longer."),
       h2("Conflicts"),
