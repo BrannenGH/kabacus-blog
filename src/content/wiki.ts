@@ -2087,6 +2087,7 @@ export const articles: readonly Article[] = [
         "Receivables activity (command line and MCP).",
       ),
       p("Each report counts all transactions. This includes voided transactions and their reversals, as in the balance reports of hledger. hledger shows income and equity as negative amounts. Kabacus shows them as positive amounts in a neutral color. The color of an amount shows its sign."),
+      p("In the web app, select a month to view the report. If the report does not load, select Retry. The selected month and filters stay in place."),
       p("kabacus-cli report shows the reports as JSON. With --csv, it shows a table."),
 {
       "type": "h2",
@@ -2231,6 +2232,7 @@ export const articles: readonly Article[] = [
       p("On a server, your own service address must be a public HTTPS address. This prevents access to the server's private network. With local books, a service on your own computer (for example http://localhost:11434/v1) is also permitted."),
       h2("Ask about your books"),
       p("Open Assistant and write a question, for example “How much did we spend on groceries in October?”. The assistant uses the tools that it needs, for example accounts, registers, reports, reserves and schedules, and then gives an answer. The answer shows word by word while the service sends it. New conversation starts again. Kabacus does not keep conversations."),
+      p("In the web app, select Retry if Kabacus cannot load the Assistant settings. If a request for a reply fails, Kabacus keeps the question and the attached files so you can edit the draft."),
       h2("Attach files"),
       p("Attach file adds a file to your next question, for example a bank statement or a photo of a receipt. You can attach up to four files to one question. Kabacus sends a text file (for example CSV, OFX, QIF or TXT) as text, up to 200,000 characters. It sends an image (PNG, JPEG, WebP or GIF, up to 5 MB) as an image. To read an image, the model must accept images. To remove a file before you send the question, select the remove button on its name."),
       p("The assistant reads the file and can use the tools to record what it shows, for example the transactions of a statement. As with other changes, it tells you what it will do and saves only after you agree."),
