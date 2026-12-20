@@ -2294,6 +2294,9 @@ export const articles: readonly Article[] = [
         "Settings → About shows the version of the app that you use: the PWA or the build of the desktop shell. It does not show the version of the server.",
         "A server can host the web app at /app/. Then the app opens the books of that server after you sign in.",
       ),
+      h2("Open a link to a page"),
+      p("Copy the address from your browser to save or share a link to the current page. For example, /app/reports opens Reports. If you select an account, the address also includes that selection. Sign in if the server asks you to do so."),
+      p("To open the same page in an installed Kabacus app, select “Open a book in Kabacus.” On a phone, find this link in the menu at the top of the page. The link uses the kabacus: protocol. If the app asks you to connect, check the server address before you continue."),
 {
       "type": "h2",
       "text": "Offline use and storage limits"
