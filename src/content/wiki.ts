@@ -1687,7 +1687,7 @@ export const articles: readonly Article[] = [
       ),
       h2("Clearing accounts"),
       p("A clearing account holds money between a payment and its split. For example, the bank pays the mortgage company. Later, the statement divides the payment into interest, principal and escrow. Record the payment from the bank into the clearing account. Then record the split from the clearing account. When you record all of the split, the balance of the clearing account is zero."),
-      p("Money in a clearing account is not Cash on Hand, because it already left the bank. On the balance sheet, a clearing account is an asset. In the income statement, principal that you pay from a clearing account is cash. Cash flow shows clearing accounts as one group. You cannot reconcile a clearing account, because it has no statement."),
+      p("Money in a clearing account has already left the bank. The balance sheet shows it as an asset outside the liquid total. The cash flow statement counts the movement on the date cash enters or leaves the bank. You cannot reconcile a clearing account, because it has no statement."),
       h2("Hidden accounts"),
       p("Accounts does not show a clearing account that has a balance of zero. Turn on Show all to see all accounts. Each device keeps this setting. The transaction form, search and the reports always show all accounts."),
       p("A reserve that is empty and has no due date moves to History, below the list of reserves. A fund without a plan has no due date, so it also moves to History when it is empty."),
@@ -1851,9 +1851,9 @@ export const articles: readonly Article[] = [
       p("An overdrawn reserve keeps no money. You spent its overdraft from the free money of the account, so Kabacus subtracts the overdraft from that free money. A card reserve below zero works in the same way. This usually occurs when you record a card payment without the purchases that it paid. It also occurs when you pay more than the card owes. Kabacus subtracts the shortfall from the free money of the bank account, and the negative-reserve warning shows the name of the card."),
       h2("Where you see Cash on Hand"),
       ul(
-        "Overview shows it first as Available to spend. It also shows the change since one month ago, with the sign and the date of the comparison. How it’s worked out shows the calculation.",
+        "Overview shows it first as Available to spend. How it’s worked out shows the calculation.",
         "Available by account shows the free money in each bank account. Reserves and Credit come after it. The reserve of a card has the label Set Aside for Credit Card Payments.",
-        "Overview shows monthly Cash flow and Income statement charts. They show the current month up to today and the 11 months before it. Open Details to see the exact amounts. The Cash flow chart adds the increases and decreases in Cash on Hand. Its net amount is equal to the change from the start to the end of the period.",
+        "Reserves shows Change in unassigned money since one month ago, with the date of the comparison.",
         "Each preview shows how a change will change Cash on Hand.",
       ),
 {
@@ -2024,7 +2024,7 @@ export const articles: readonly Article[] = [
     blocks: [
       h2("Read your loan balances"),
       p("The Loans page shows each loan or mortgage and the amount that you owe. Select one to open its register next to the list. On a phone, the register opens over the list."),
-      p("The income chart on Overview counts loan principal that you paid as spending, and subtracts it from net income. Loan money that you receive shows in cash flow. In Reports, the Income statement shows principal separately when you select Count loan principal as money spent."),
+      p("The income statement includes loan interest in expenses. Principal payments and loan proceeds appear in financing on the cash flow statement."),
       p("Special pages for mortgages and installment loans are not available yet."),
     ],
   },
@@ -2078,14 +2078,18 @@ export const articles: readonly Article[] = [
     title: "Reports",
     summary: "The reports and what they count.",
     blocks: [
-      p("The Reports page in the two apps has three reports for a month: Cash flow, Income statement and Categories. Overview shows monthly charts for Cash flow and Income statement. People has the statement of each person. kabacus-cli report and MCP clients can get all reports:"),
+      p("The Reports page has three reports for a month: Cash flow, Income statement and Categories. Overview shows monthly charts for Cash flow and Income statement. People has the statement of each person. kabacus-cli report and MCP clients can get all reports:"),
       ul(
-        "Income statement. It shows loan principal as equity conversion.",
+        "Income statement. It shows income, expenses and net income.",
         "Balance sheet (command line and MCP).",
         "Spending by category.",
-        "Cash on Hand over time, and a cash flow bridge from Cash on Hand on one day to Cash on Hand on a different day.",
+        "Cash on Hand over time and a cash flow statement for any date range.",
         "Receivables activity (command line and MCP).",
       ),
+      h2("Read the monthly charts"),
+      p("Overview shows the current month up to today and the 11 months before it. Open Details for the exact amounts. The Income statement shows income, expenses and net income. A card purchase counts on the purchase date. Its payment counts as cash out when you pay the card."),
+      p("Cash flow shows cash in, cash out and the net change. Cash includes bank and cash accounts, reserves and card reserves. Moving money between these accounts leaves both reports unchanged."),
+      p("The cash flow statement starts with net income. Operating adjustments include cash collected on receivables, cash paid on payables and the change in card balances. Investing shows money moved into or out of investments. Financing includes loan principal and owner contributions. Add the net change to opening cash to get closing cash. Closing cash equals the liquid total on the balance sheet."),
       p("Each report counts all transactions. This includes voided transactions and their reversals, as in the balance reports of hledger. hledger shows income and equity as negative amounts. Kabacus shows them as positive amounts in a neutral color. The color of an amount shows its sign."),
       p("In the web app, select a month to view the report. If the report does not load, select Retry. The selected month and filters stay in place."),
       p("kabacus-cli report shows the reports as JSON. With --csv, it shows a table."),
@@ -2101,8 +2105,8 @@ export const articles: readonly Article[] = [
       ],
       "rows": [
             [
-                  "What money came in, and what money did I spend?",
-                  "Income statement. A principal repayment is equity conversion."
+                  "How much income and expense did I record?",
+                  "Income statement."
             ],
             [
                   "What do I own, and what do I owe?",
@@ -2113,8 +2117,8 @@ export const articles: readonly Article[] = [
                   "Spending by category."
             ],
             [
-                  "How did the money that I can spend change?",
-                  "Cash on Hand history, or a cash flow bridge between two days."
+                  "How did my liquid cash change?",
+                  "Cash flow statement."
             ],
             [
                   "What money do people still owe me?",
