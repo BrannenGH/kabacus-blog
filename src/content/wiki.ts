@@ -62,7 +62,7 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "Not in the first release (see A10): categorization rules, payee cleanup, transfer matching, pending transactions, scheduling on the server without an app, investments, loans, custom currencies, QIF/CAMT/MT940, and more than one SimpleFIN access for each person in a set of books."
+      "text": "Not in the first release (see A10): categorization rules, payee cleanup, transfer matching, pending transactions, scheduling on the server without an app, investments, loans, QIF/CAMT/MT940, and more than one SimpleFIN access for each person in a set of books."
     },
     {
       "type": "h2",
@@ -191,7 +191,7 @@ export const articles: readonly Article[] = [
         "An incorrect currency code or a SimpleFIN custom currency URL gives unsupported_currency. Kabacus never opens the URL.",
         "If an amount has more decimal places than the commodity accepts, it is a row error. An OFX or SimpleFIN amount with more than one sign is also a row error. A row error stops all of the import.",
         "Kabacus skips a row with a zero amount and reports it.",
-        "If the target is not money or revolving-debt, or if it is synthetic, the error is account_kind."
+        "Choose a real asset or liability account. You can import into a wallet, brokerage or loan. Kabacus refuses funds, card reserves and other synthetic accounts."
       ]
     },
     {
@@ -200,7 +200,7 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "Files and SimpleFIN sync use one operation. It follows the usual write contract. SimpleFIN, OFX and QFX use the currency from the source for matching, postings and balance checks. The review shows the currency code. Kabacus ignores upper case and lower case in currency codes. For bank imports, Kabacus reads $ as USD, € as EUR and £ as GBP. If the books declare more than one symbol for the same currency, the import uses the symbol of the target account, if the account uses only one. If not, it uses the declared currency code. Existing postings and declarations keep their symbols. If the currency is new to the books, the first import that adds transactions declares it in the same revision. Kabacus does not convert currencies. CSV and files without a currency use the default currency of the books."
+      "text": "Files and SimpleFIN sync use one operation. It follows the usual write contract. SimpleFIN, OFX and QFX use the currency from the source for matching, postings and balance checks. The review shows the currency code. Kabacus ignores upper case and lower case in currency codes. For bank imports, Kabacus reads $ as USD, € as EUR and £ as GBP. If the books declare more than one symbol for the same currency, the import uses the symbol of the target account, if the account uses only one. If not, it uses the declared currency code. Existing postings and declarations keep their symbols. For a new currency, the preview shows a warning. To save, approve that symbol with approve_commodity, or set commodity to an existing name. For example, map UDS to USD if the bank made a mistake. The mapping changes the unit only. Kabacus does not convert amounts. For CSV, set mapping.commodity to one declared name or mapping.commodity_column to the zero-based column number. Every row must name a declared unit. Use one signed amount per row. A fee needs its own row. Review the amount and unit of each row before you import."
     },
     {
       "type": "ul",
@@ -347,7 +347,7 @@ export const articles: readonly Article[] = [
         "For each STMTTRN: DTPOSTED → date (the date as written, without the time zone offset), TRNAMT → amount, FITID → id, NAME/PAYEE/MEMO → description. A timestamp that is not correct is a row error.",
         "CURDEF → currency for the import. LEDGERBAL → balance check.",
         "If a file has more than one statement, the result shows them (account_hint, type, row count). The request tells which one to use (statement index). You must select exactly one to import.",
-        "The preview shows warnings in two cases: a credit card statement goes into a bank account or the opposite, or the account number in the file is different from the last import into this account. Kabacus keeps the last four characters of the account as a declaration tag (import-account: ofx:…6042). It never stores the full number."
+        "The preview also warns you in these cases: a credit card statement goes into a bank account or the opposite, or the account number in the file is different from the last import into this account. Kabacus keeps the last four characters of the account as a declaration tag (import-account: ofx:…6042). It never stores the full number."
       ]
     },
     {
@@ -768,7 +768,7 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "Import a file. On the page of an account, choose Import statement… and select a file. For CSV, confirm the columns that Kabacus found, on a sample of rows. Review shows the counts (new, already in your books, already imported), the new and matched rows, and the balance check. For a matched row, it shows the matched transaction and lets you change the decision: import as new, select a different transaction, or skip. Then choose Import. A confirmation shows the count and a Categorize action, which opens the list of transactions without a category."
+      "text": "Import a file. On the page of an account, choose Import statement… and select a file. For CSV, select a currency or the column with the unit names. Confirm the columns on a sample of rows. For OFX or QFX, check the currency in Review. Select a declared unit to correct it. Approve a new unit only if the name is correct. Review shows the counts (new, already in your books, already imported), the new and matched rows, and the balance check. For a matched row, it shows the matched transaction and lets you change the decision: import as new, select a different transaction, or skip. Then choose Import. A confirmation shows the count and a Categorize action, which opens the list of transactions without a category."
     },
     {
       "type": "p",
@@ -803,7 +803,7 @@ export const articles: readonly Article[] = [
     },
     {
       "type": "p",
-      "text": "These items are recorded so that the first release has space for them and does not build them partially: rules that categorize or rename by payee; finding and merging the two halves of a transfer or card payment; pending transactions; scheduling on the server when all apps are closed; loans, investments and holdings; custom currencies; QIF, CAMT.053 and MT940; more than one SimpleFIN access for each person; servers with SimpleFIN protocol version 1; use of mcc, the raw memo of the bank, extra or transacted_at; and attaching the original file."
+      "text": "These items are recorded so that the first release has space for them and does not build them partially: rules that categorize or rename by payee; finding and merging the two halves of a transfer or card payment; pending transactions; scheduling on the server when all apps are closed; loan schedules and investment analysis; QIF, CAMT.053 and MT940; more than one SimpleFIN access for each person; servers with SimpleFIN protocol version 1; use of mcc, the raw memo of the bank, extra or transacted_at; and attaching the original file."
     },
     {
       "type": "h2",
@@ -1226,6 +1226,22 @@ export const articles: readonly Article[] = [
     {
       "type": "p",
       "text": "An amount keeps a commodity symbol, an integer mantissa of any size and a maximum of 255 decimal places. The display style is separate from the value. For example, 12.50 is the mantissa 1250 with two places. If a write has more places than the commodity accepts, Kabacus refuses it. A write never rounds off extra precision silently."
+    },
+    {
+      "type": "p",
+      "text": "In Settings, open Currency. Give each commodity a unique name and the number of decimal places that it accepts. Use 0 for dog toy or Stanley nickel, 12 for XMR and 18 for ETH. Select the main currency for Cash on Hand. Existing books keep their cash currency. A new transaction does not change it. You can rename a commodity. You can remove an unused commodity after you remove its prices.",
+    },
+    {
+      "type": "p",
+      "text": "Use an ordinary money account for a wallet. You can keep several commodities in one account. Use the same unit on both sides to receive, move or spend 10 Stanley nickel or 3 dog toy. For an exchange, choose Postings. For example, enter −0.05 ETH with a total price of 0.2904697 XMR and receive 0.2904697 XMR in Monero. Record a network fee separately. Only the fee is an expense.",
+    },
+    {
+      "type": "p",
+      "text": "A price is the amount of the main currency for one unit on a date. The balance sheet uses the last price on or before its date. It shows the quantity of each holding. If there is no price, the quantity stays visible and the holding is excluded from net worth. A price does not change Cash on Hand.",
+    },
+    {
+      "type": "p",
+      "text": "Use GET /commodity or get_commodity to see the units. Use POST /commodity with the current If-Match header. For a new unit use action declare, symbol and places. For rename, give the new name in to. Use remove for an unused unit, set_main for the main currency, or price with date and the decimal string price. An empty price removes that date. The MCP tools are declare_commodity and manage_commodity. Use the same tool names in a kabacus-cli run script. Preview your change before you save."
     },
     {
       "type": "p",
