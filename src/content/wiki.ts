@@ -2102,6 +2102,7 @@ export const articles: readonly Article[] = [
         "Cash on Hand over time, and a cash flow bridge from Cash on Hand on one day to Cash on Hand on a different day.",
         "Receivables activity (command line and MCP).",
       ),
+      p("In Cash flow, select a commodity. The cash amounts in the lines add up to the change in Cash on Hand for that commodity. The lines and the statement show Exchanged to other commodities. The amount is negative for the commodity you pay and positive for the one you receive. For example, if you exchange 300.00 USD for ETH, the USD report shows −300.00 USD. The ETH report shows the exact amount of ETH you receive. A separate fee goes to its expense account."),
       p("Each report counts all transactions. This includes voided transactions and their reversals, as in the balance reports of hledger. hledger shows income and equity as negative amounts. Kabacus shows them as positive amounts in a neutral color. The color of an amount shows its sign."),
       p("In the web app, select a month to view the report. If the report does not load, select Retry. The selected month and filters stay in place."),
       p("kabacus-cli report shows the reports as JSON. With --csv, it shows a table."),
