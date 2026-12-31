@@ -2352,7 +2352,7 @@ export const articles: readonly Article[] = [
       ul(
         "The tabs are at the bottom: Overview, Accounts, Reserves, Credit and More. More shows Loans, People, Reports, Activity, Settings and Books.",
         "The header of each screen shows its title, Back when you can go back, search and an overflow menu. More → Switch Books… opens the Books sheet. Use it to change books or to connect to a server.",
-        "A floating Add button opens the Add sheet with the same eight choices.",
+        "Select Add to open the Add sheet with the same eight choices. On the web app on a phone, Add is next to the Overview heading.",
         "To record, you use a full-screen form. Amount is the first field, and you enter it with a numeric keypad. Review shows what changes. Then choose Save.",
         "Accounts, Reserves, Credit, Loans and People open as a list. Tap a row to see its details. Back goes back to the list.",
         "A register shows rows in groups by day. Search is in the app bar. Reconcile, Statement and Void are in the overflow menu.",
