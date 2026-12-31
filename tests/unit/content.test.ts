@@ -6,6 +6,13 @@ import { features, screenshots } from "@/content/home";
 import { articles, findArticle, groups } from "@/content/wiki";
 
 describe("wiki content", () => {
+  it("explains the pocket and satchels without counting the same money twice", () => {
+    const text = JSON.stringify(findArticle("cash-on-hand")?.blocks);
+    expect(text).toContain("In your pocket");
+    expect(text).toContain("Satchels");
+    expect(text).toContain("Checking still has $100");
+  });
+
   it("publishes the planned statement import chapter and its acceptance cases", () => {
     const article = findArticle("transaction-import");
     expect(article?.summary).toContain("Planned");

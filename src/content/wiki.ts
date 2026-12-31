@@ -1085,8 +1085,8 @@ export const articles: readonly Article[] = [
           "The unit of an amount: USD, EUR or a different symbol. Upper case and lower case are different in symbols."
         ],
         [
-          "Cash on Hand / Available to spend",
-          "The money that you can spend now. Overview shows it as Available to spend."
+          "In your pocket / Cash on Hand",
+          "The money you can spend now. Kabacus has already taken out money you set aside."
         ],
         [
           "Free money",
@@ -1097,7 +1097,7 @@ export const articles: readonly Article[] = [
           "An account and its subaccounts together. For a bank account, this includes reserves."
         ],
         [
-          "Reserve / fund",
+          "Satchel / reserve / fund",
           "Money that you set aside in its bank account. It is not a monthly budget."
         ],
         [
@@ -1862,13 +1862,16 @@ export const articles: readonly Article[] = [
     title: "Cash on Hand",
     summary: "The money that you can spend now, and how Kabacus calculates it.",
     blocks: [
+      p("On Overview, look at In your pocket to see how much you can spend now. Look at Satchels to see the money you set aside for a purpose. Each satchel is a reserve. You can manage it on the Reserves page. Some apps call this page Funds."),
+      p("For example, you have $100 in Checking. You put $30 in a satchel for your electricity bill. Checking still has $100. You now have $70 in your pocket. The $30 stays in Checking until you pay the bill."),
+      p("Kabacus does the calculation for you. If the amount in your pocket is negative, the minus sign shows a shortfall. For example, −$12 means you are $12 short. Select How it’s worked out to see the amounts."),
       p("Cash on Hand is the free money that stays after Kabacus subtracts reserves, card reserves and money that people owe you. Kabacus shows it for today. You can select a different day. A transaction with a future date counts from its date."),
       code("Cash on Hand = Money on Hand − Future Allocations − Receivables"),
       p("An overdrawn reserve keeps no money. You spent its overdraft from the free money of the account, so Kabacus subtracts the overdraft from that free money. A card reserve below zero works in the same way. This usually occurs when you record a card payment without the purchases that it paid. It also occurs when you pay more than the card owes. Kabacus subtracts the shortfall from the free money of the bank account, and the negative-reserve warning shows the name of the card."),
       h2("Where you see Cash on Hand"),
       ul(
-        "Overview shows it first as Available to spend. It also shows the change since one month ago, with the sign and the date of the comparison. How it’s worked out shows the calculation.",
-        "Available by account shows the free money in each bank account. Reserves and Credit come after it. The reserve of a card has the label Set Aside for Credit Card Payments.",
+        "Overview shows Cash on Hand under In your pocket. The amount does not include money set aside for card payments.",
+        "Available by account shows the free money in each bank account. Satchels and Credit show money you set aside and what you owe. The reserve of a card has the label Set Aside for Credit Card Payments.",
         "Overview shows monthly Cash flow and Income statement charts. They show the current month up to today and the 11 months before it. Open Details to see the exact amounts. The Cash flow chart adds the increases and decreases in Cash on Hand. Its net amount is equal to the change from the start to the end of the period.",
         "Each preview shows how a change will change Cash on Hand.",
       ),
