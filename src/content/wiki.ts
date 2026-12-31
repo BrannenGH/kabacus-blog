@@ -1864,6 +1864,9 @@ export const articles: readonly Article[] = [
     blocks: [
       p("On Overview, look at In your pocket to see how much you can spend now. Look at Satchels to see the money you set aside for a purpose. Each satchel is a reserve. You can manage it on the Reserves page. Some apps call this page Funds."),
       p("For example, you have $100 in Checking. You put $30 in a satchel for your electricity bill. Checking still has $100. You now have $70 in your pocket. The $30 stays in Checking until you pay the bill."),
+      p("Look for the stitched pocket at the top of Overview. The bags below it identify your satchels. For each bill, enter a target and a due date so Kabacus can show you how much you still need."),
+      p("Overview shows the next unpaid bill due today or later that needs more money. For example, your electricity bill is $252 and you have $220 in its satchel. You still need $32. Select the notice to open your reserves. The notice does not move money. When you set aside the $32, the amount in your pocket decreases by $32."),
+      p("Kabacus skips paid and archived bills and bills without a target or due date. Check your other bills before you spend the money in your pocket."),
       p("Kabacus does the calculation for you. If the amount in your pocket is negative, the minus sign shows a shortfall. For example, −$12 means you are $12 short. Select How it’s worked out to see the amounts."),
       p("Cash on Hand is the free money that stays after Kabacus subtracts reserves, card reserves and money that people owe you. Kabacus shows it for today. You can select a different day. A transaction with a future date counts from its date."),
       code("Cash on Hand = Money on Hand − Future Allocations − Receivables"),
