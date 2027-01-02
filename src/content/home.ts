@@ -6,18 +6,18 @@ export const hero = {
 
 export const features: ReadonlyArray<{ title: string; body: string; article: string }> = [
   {
-    title: "Cash on Hand",
-    body: "One number for what you can spend right now, after reserves, card balances and money owed to you are set apart.",
+    title: "In your pocket",
+    body: "See how much you can spend now. Kabacus leaves out the money you set aside and the money people owe you.",
     article: "cash-on-hand",
   },
   {
-    title: "Reserves instead of budgets",
-    body: "Set money aside for later inside the account that holds it. Only what is really there can be set aside.",
+    title: "Satchels",
+    body: "Put money in a satchel for a bill or a goal. The money stays in your bank account.",
     article: "reserves",
   },
   {
     title: "Credit cards that add up",
-    body: "A card’s reserve always equals what the card owes, so paying the card never surprises you.",
+    body: "Compare what you owe on each card with what you set aside to pay it.",
     article: "credit-cards",
   },
   {

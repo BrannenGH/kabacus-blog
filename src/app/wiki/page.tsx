@@ -9,7 +9,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = pageMetadata({
   path: "/wiki",
   title: "Help wiki",
-  description: "Help articles that explain everything Kabacus does: books, accounts, reserves, cards, reports, the command line, MCP and servers.",
+  description: "Help articles that explain everything Kabacus does: books, accounts, satchels, cards, reports, the command line, MCP and servers.",
 });
 
 export default function WikiPage() {
