@@ -32,6 +32,9 @@ describe("wiki content", () => {
     expect(reserves).toContain("Set aside");
     expect(reserves).toContain("Return to pocket");
     expect(reserves).toContain("New satchel");
+    expect(reserves).toContain("same name, bank account and due date");
+    expect(reserves).toContain("Keep both");
+    expect(reserves).toContain("does not move money");
     expect(reserves).toContain("the satchel still holds $3");
     expect(reserves).toContain("a satchel is never overdue");
     expect(reserves).toContain("moves to History");
