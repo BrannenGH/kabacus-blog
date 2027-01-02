@@ -1917,7 +1917,7 @@ export const articles: readonly Article[] = [
     title: "Satchels",
     summary: "How to set money aside for later, release it and move it between satchels.",
     blocks: [
-      p("Open Satchels to see the money you set aside. Choose New satchel to start. On Android and iOS, open More and choose Manage satchels to make changes. Each satchel has its own funding account and balance. A due date, a target amount and a default expense category are optional. A new satchel starts at zero. The target shows how much you plan to set aside. Amounts on a satchel show the currency symbol before the digits, for example $3.00 of $40.00 set aside."),
+      p("Open Satchels. On Money I’ve Set Aside, choose Put money in a satchel to add money or Make a new satchel to start one. If the buttons need more space, they show Put In and New. On Android and iOS, open More and choose Manage satchels to make changes. Each satchel has its own funding account and balance. A due date, a target amount and a default expense category are optional. A new satchel starts at zero. The target shows how much you plan to set aside. Amounts on a satchel show the currency symbol before the digits, for example $3.00 of $40.00 set aside."),
       p("Kabacus checks for satchels with the same name, bank account and due date. It ignores capital letters and spaces at the start and end of the name. It skips archived satchels and satchels without a due date."),
       p("For example, you make a Mortgage satchel in Checking for June 1. A schedule then makes another Mortgage satchel in Checking for June 1. Overview shows Possible duplicate. A Mortgage satchel for July 1 does not cause this warning."),
       p("Select Review to compare the amounts. Recurring identifies a satchel that a schedule made. One-time identifies one you made yourself. If you need both, select Keep both. If more than two match, select Keep all. This saves your choice for these satchels and does not move money. A new match shows another warning."),
@@ -1948,7 +1948,7 @@ export const articles: readonly Article[] = [
       ),
       h2("Choose an item, then read its details"),
       p("Accounts, Satchels, Credit, Loans and People use one list-and-detail layout in the KDE app and the web app. On a desktop or tablet, the list is on the left and the details are on the right. The first row is open when the page opens. On a phone, tap a row to open its details. To go back to the list, use Back. Recurring uses the same layout."),
-      p("Use Search in the details to find satchels or schedules for the selected account. New satchel and New schedule use that account as the first funding account."),
+      p("Use Search in the details to find satchels or schedules for the selected account. Make a new satchel and New schedule use that account as the first funding account."),
 {
       "type": "image",
       "src": "/screenshots/set-aside.webp",
