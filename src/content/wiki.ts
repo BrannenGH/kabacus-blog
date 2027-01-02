@@ -1414,7 +1414,7 @@ export const articles: readonly Article[] = [
         ],
         [
           "duplicate-display-name",
-          "Two accounts have the same display name. Use their paths to tell them apart."
+          "Two accounts have the same display name. Use their paths to tell them apart. Satchels can share a name."
         ],
         [
           "exclusive-assertion",
@@ -1918,12 +1918,17 @@ export const articles: readonly Article[] = [
     summary: "How to set money aside for later, release it and move it between satchels.",
     blocks: [
       p("Open Satchels to see the money you set aside. Choose New satchel to start. On Android and iOS, open More and choose Manage satchels to make changes. Each satchel has its own funding account and balance. A due date, a target amount and a default expense category are optional. A new satchel starts at zero. The target shows how much you plan to set aside. Amounts on a satchel show the currency symbol before the digits, for example $3.00 of $40.00 set aside."),
+      p("Kabacus checks for satchels with the same name, bank account and due date. It ignores capital letters and spaces at the start and end of the name. It skips archived satchels and satchels without a due date."),
+      p("For example, you make a Mortgage satchel in Checking for June 1. A schedule then makes another Mortgage satchel in Checking for June 1. Overview shows Possible duplicate. A Mortgage satchel for July 1 does not cause this warning."),
+      p("Select Review to compare the amounts. Recurring identifies a satchel that a schedule made. One-time identifies one you made yourself. If you need both, select Keep both. If more than two match, select Keep all. This saves your choice for these satchels and does not move money. A new match shows another warning."),
+      p("When you make a satchel yourself, Review shows a possible duplicate before you save. Change the name or due date, cancel, or keep both. To change an existing satchel, open Satchels and edit it."),
       p("Kabacus sorts satchels by due date, with the nearest date first. Satchels without a due date are last. A due date is a plan, not a deadline, so a satchel is never overdue. An empty satchel moves to History when you paid it, when its due date is past or when it has no due date. History is a collapsed section below the list. A satchel that has money in it stays in the list. Search finds satchels by name, account or category. It also finds satchels in History."),
       ul(
         "To put money in a satchel, choose Set aside. To change the name, category, target or due date of a satchel, choose Edit satchel.",
         "To spend money that you set aside, use Add and select the satchel in the transaction. If you set aside $50 and spend $47 from it, the satchel still holds $3.",
         "To move the remaining balance back to your pocket, choose Return to pocket. Before you save, examine the change to Cash on Hand.",
         "Existing satchels keep their balances and history. Use Edit satchel to change the details of a satchel or to add a due date to an existing satchel.",
+        "In MCP, cash_on_hand returns duplicate_satchels when matches exist. To keep a group, pass its ids to manage_reserve with action keep_satchels. Preview the change first. For a new satchel, create with keep set to true also accepts the match when you save.",
         "In MCP, list_reserves gives the ID of each reserve. Use these IDs with manage_reserve and free_reserve.",
         "When you use the update action in manage_reserve, include only the plan fields that you want to change. Fields that you do not send keep their values. To clear the category, target or due date, send null.",
         "To remove a reserve from the active lists, use the archive action in manage_reserve. The reserve must be empty and must have no payments or future postings. Its account and postings stay in the register.",
