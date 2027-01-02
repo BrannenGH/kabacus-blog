@@ -22,17 +22,20 @@ describe("wiki content", () => {
       .flatMap((block) => block.items)).toHaveLength(25);
   });
 
-  it("documents independent reserves and the schedule Active toggle", () => {
+  it("documents independent satchels and the schedule Active toggle", () => {
+    expect(findArticle("reserves")?.title).toBe("Satchels");
     const blocks = findArticle("reserves")?.blocks ?? [];
     const recurring = blocks.findIndex((block) => block.type === "h2" && block.text === "Recurring");
     expect(recurring).toBeGreaterThan(0);
     const reserves = JSON.stringify(blocks.slice(0, recurring));
     expect(reserves).not.toContain("Record payment");
     expect(reserves).toContain("Set aside");
-    expect(reserves).toContain("the reserve still holds $3");
-    expect(reserves).toContain("a reserve is never overdue");
+    expect(reserves).toContain("Return to pocket");
+    expect(reserves).toContain("New satchel");
+    expect(reserves).toContain("the satchel still holds $3");
+    expect(reserves).toContain("a satchel is never overdue");
     expect(reserves).toContain("moves to History");
-    expect(reserves).toContain("Search finds reserves");
+    expect(reserves).toContain("Search finds satchels");
     expect(JSON.stringify(blocks.slice(recurring))).toContain("Active toggle");
     expect(JSON.stringify(blocks.slice(recurring))).toContain("Dates skipped while paused");
   });
