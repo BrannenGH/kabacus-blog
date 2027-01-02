@@ -1864,6 +1864,9 @@ export const articles: readonly Article[] = [
     blocks: [
       p("On Overview, look at In your pocket to see how much you can spend now. Look at Satchels to see the money you set aside for a purpose. Each satchel is a reserve. You can manage it on the Reserves page. Some apps call this page Funds."),
       p("For example, you have $100 in Checking. You put $30 in a satchel for your electricity bill. Checking still has $100. You now have $70 in your pocket. The $30 stays in Checking until you pay the bill."),
+      p("Look for the stitched pocket at the top of Overview. The bags below it identify your satchels. For each bill, enter a target and a due date so Kabacus can show you how much you still need."),
+      p("Overview shows the next unpaid bill due today or later that needs more money. For example, your electricity bill is $252 and you have $220 in its satchel. You still need $32. Select the notice to open your reserves. The notice does not move money. When you set aside the $32, the amount in your pocket decreases by $32."),
+      p("Kabacus skips paid and archived bills and bills without a target or due date. Check your other bills before you spend the money in your pocket."),
       p("Kabacus does the calculation for you. If the amount in your pocket is negative, the minus sign shows a shortfall. For example, −$12 means you are $12 short. Select How it’s worked out to see the amounts."),
       p("Cash on Hand is the free money that stays after Kabacus subtracts reserves, card reserves and money that people owe you. Kabacus shows it for today. You can select a different day. A transaction with a future date counts from its date."),
       code("Cash on Hand = Money on Hand − Future Allocations − Receivables"),
@@ -2349,7 +2352,7 @@ export const articles: readonly Article[] = [
       ul(
         "The tabs are at the bottom: Overview, Accounts, Reserves, Credit and More. More shows Loans, People, Reports, Activity, Settings and Books.",
         "The header of each screen shows its title, Back when you can go back, search and an overflow menu. More → Switch Books… opens the Books sheet. Use it to change books or to connect to a server.",
-        "A floating Add button opens the Add sheet with the same eight choices.",
+        "Select Add to open the Add sheet with the same eight choices. On the web app on a phone, Add is next to the Overview heading.",
         "To record, you use a full-screen form. Amount is the first field, and you enter it with a numeric keypad. Review shows what changes. Then choose Save.",
         "Accounts, Reserves, Credit, Loans and People open as a list. Tap a row to see its details. Back goes back to the list.",
         "A register shows rows in groups by day. Search is in the app bar. Reconcile, Statement and Void are in the overflow menu.",

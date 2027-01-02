@@ -11,6 +11,8 @@ describe("wiki content", () => {
     expect(text).toContain("In your pocket");
     expect(text).toContain("Satchels");
     expect(text).toContain("Checking still has $100");
+    expect(text).toContain("You still need $32");
+    expect(text).toContain("The notice does not move money");
   });
 
   it("publishes the planned statement import chapter and its acceptance cases", () => {
