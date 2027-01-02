@@ -31,7 +31,10 @@ describe("wiki content", () => {
     expect(reserves).not.toContain("Record payment");
     expect(reserves).toContain("Set aside");
     expect(reserves).toContain("Return to pocket");
-    expect(reserves).toContain("New satchel");
+    expect(reserves).toContain("Money I’ve Set Aside");
+    expect(reserves).toContain("Make a new satchel");
+    expect(reserves).toContain("Put money in a satchel");
+    expect(reserves).toContain("Put In and New");
     expect(reserves).toContain("same name, bank account and due date");
     expect(reserves).toContain("Keep both");
     expect(reserves).toContain("does not move money");
